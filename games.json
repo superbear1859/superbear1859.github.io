@@ -1,0 +1,81 @@
+{
+  "studio": {
+    "name": "superbear1859",
+    "title": "superbear1859 — Arcade & Comics",
+    "tagline": "Original browser games & hand-drawn animated comics — click any card to jump right in."
+  },
+  "games": [
+    {
+      "id": "eight-one-nine-two",
+      "title": "8192 — Slide & Merge",
+      "description": "Push past 2048 all the way to the 8192 tile across unlockable 4×4 to 10×10 grids, backed by Undo, Smash, and Swap power-ups.",
+      "url": "https://superbear1859.github.io/eight-one-nine-two/",
+      "genre": "Puzzle",
+      "category": "puzzle",
+      "tags": ["Puzzle", "4×4–10×10 Grids", "Touch & Keyboard"],
+      "thumb": "assets/thumbs/eight-one-nine-two.jpg",
+      "thumbAlt": "Gameplay screenshot of 8192 Slide & Merge Puzzle showing colorful numbered tiles on a dark grid",
+      "cta": "Play 8192"
+    },
+    {
+      "id": "flappy-creeper",
+      "title": "Flappy Creeper: Dimensions",
+      "description": "Flap your Creeper across 15 handcrafted levels spanning the Overworld, Nether, and The End without going BOOM!",
+      "url": "https://superbear1859.github.io/flappy-creeper/",
+      "genre": "Arcade",
+      "category": "arcade",
+      "tags": ["Arcade", "3 Dimensions", "Touch & Keyboard"],
+      "thumb": "assets/thumbs/flappy-creeper.jpg",
+      "thumbAlt": "Gameplay screenshot of Flappy Creeper Dimensions with a pixelated Creeper flying past obstacles",
+      "cta": "Play Flappy Creeper"
+    },
+    {
+      "id": "hollow-knight-v0",
+      "title": "Hollow Knight: Hallownest Chronicles",
+      "description": "Explore a 12-biome interconnected Metroidvania world featuring nail combat, pogo jumps, dash abilities, and bench checkpoints.",
+      "url": "https://superbear1859.github.io/hollow-knight-v0/",
+      "genre": "Action",
+      "category": "action",
+      "tags": ["Action", "12 Biomes", "Keyboard"],
+      "thumb": "assets/thumbs/hollow-knight-v0.jpg",
+      "thumbAlt": "Gameplay screenshot of Hollow Knight Hallownest Chronicles showing the Knight beside a lantern and bench",
+      "cta": "Play Hollow Knight"
+    },
+    {
+      "id": "orbit-run",
+      "title": "Orbit Run: Shadow Void",
+      "description": "Sprint around a circular planet, leap over spinning spike hazards, unlock special-ability runners, and outrun the Shadow Void.",
+      "url": "https://superbear1859.github.io/orbit-run/",
+      "genre": "Action",
+      "category": "action",
+      "tags": ["Action", "Circular Platformer", "Touch & Keyboard"],
+      "thumb": "assets/thumbs/orbit-run.jpg",
+      "thumbAlt": "Gameplay screenshot of Orbit Run Shadow Void showing a runner leaping around a glowing circular planet",
+      "cta": "Play Orbit Run"
+    },
+    {
+      "id": "robots-vs-aliens",
+      "title": "Robots vs Aliens",
+      "description": "Collect energy cells and deploy specialized robot defenders across lanes to stop incoming waves of alien invaders.",
+      "url": "https://superbear1859.github.io/robots-vs-aliens/",
+      "genre": "Tower Defense",
+      "category": "action",
+      "tags": ["Tower Defense", "Robot Loadouts", "Touch & Mouse"],
+      "thumb": "assets/thumbs/robots-vs-aliens.jpg",
+      "thumbAlt": "Gameplay screenshot of Robots vs Aliens showing robot defenders firing lasers at alien invaders",
+      "cta": "Play Robots vs Aliens"
+    },
+    {
+      "id": "typing-minigames",
+      "title": "NEON GRID // Typing Arcade",
+      "description": "Four retro-futuristic typing games in one — switch highway lanes, blast space words, drift neon tracks, and defend an orbital core.",
+      "url": "https://superbear1859.github.io/typing-minigames/",
+      "genre": "Arcade",
+      "category": "arcade",
+      "tags": ["Arcade", "4 Minigames", "Keyboard"],
+      "thumb": "assets/thumbs/typing-minigames.jpg",
+      "thumbAlt": "Screenshot of NEON GRID Cyberpunk Typing Arcade program selection screen",
+      "cta": "Play NEON GRID"
+    }
+  ]
+}

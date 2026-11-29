@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#151A24"/>
+  <!-- Bear ears -->
+  <circle cx="18" cy="20" r="8" fill="#F5B73B" stroke="#0D1017" stroke-width="2.5"/>
+  <circle cx="18" cy="20" r="4" fill="#D97706"/>
+  <circle cx="46" cy="20" r="8" fill="#F5B73B" stroke="#0D1017" stroke-width="2.5"/>
+  <circle cx="46" cy="20" r="4" fill="#D97706"/>
+  <!-- Bear head -->
+  <circle cx="32" cy="34" r="19" fill="#F5B73B" stroke="#0D1017" stroke-width="2.5"/>
+  <!-- Arcade visor / glasses -->
+  <rect x="17" y="25" width="30" height="12" rx="5" fill="#0D1017"/>
+  <rect x="20" y="28" width="9" height="6" rx="2.5" fill="#38BDF8"/>
+  <rect x="35" y="28" width="9" height="6" rx="2.5" fill="#38BDF8"/>
+  <!-- Snout & smile -->
+  <ellipse cx="32" cy="43" rx="8" ry="6" fill="#FDE68A"/>
+  <ellipse cx="32" cy="40.5" rx="3.2" ry="2.2" fill="#0D1017"/>
+  <path d="M 28.5 44.5 Q 32 47.5 35.5 44.5" fill="none" stroke="#0D1017" stroke-width="2" stroke-linecap="round"/>
+</svg>
