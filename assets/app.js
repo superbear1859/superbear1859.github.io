@@ -132,7 +132,7 @@
 
       return `
         <article class="game-card" data-category="${esc(game.category)}">
-          <a class="card-media" href="${esc(game.url)}" aria-label="${esc(game.title)} — ${esc(game.cta || 'Play Now')}">
+          <a class="card-media" href="${esc(game.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(game.title)} — ${esc(game.cta || 'Play Now')}">
             <img
               src="${esc(game.thumb)}"
               alt="${esc(game.thumbAlt || game.title)}"
@@ -146,7 +146,7 @@
             <h3 class="card-title">${esc(game.title)}</h3>
             <p class="card-desc">${esc(game.description)}</p>
             <div class="card-tags">${tagsHtml}</div>
-            <a class="play-btn" href="${esc(game.url)}">
+            <a class="play-btn" href="${esc(game.url)}" target="_blank" rel="noopener noreferrer">
               <span>${esc(game.cta || 'Play Now')}</span>
               <span class="play-btn-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -218,7 +218,7 @@
         const href = `${COMICS_BASE_URL}${vol.path}`;
         const badgeBg = vol.badgeColor || '#FACC15';
         return `
-          <a class="issue-card" href="${esc(href)}" title="Watch Volume #${esc(vol.number)}: ${esc(vol.title)}">
+          <a class="issue-card" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Watch Volume #${esc(vol.number)}: ${esc(vol.title)}">
             <div class="issue-head">
               <span class="issue-num" style="background: ${esc(badgeBg)};">Vol. #${esc(vol.number)}</span>
               <span class="issue-duration">${esc(vol.duration || '')}</span>
