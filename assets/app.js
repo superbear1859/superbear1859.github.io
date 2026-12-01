@@ -59,6 +59,18 @@
       cta: 'Play Orbit Run'
     },
     {
+      id: 'rivian-transformer',
+      title: 'Rivian Transformer',
+      description: 'Drive a Rivian R1S through 40 handcrafted 2.5D levels, blast drones and mech tanks, and unlock 40 vehicle transformations from Aero Glider to Heavy Tank.',
+      url: 'https://superbear1859.github.io/rivian-transformer/',
+      genre: 'Action',
+      category: 'action',
+      tags: ['2.5D Platformer', '40 Levels & Forms', 'Touch & Keyboard'],
+      thumb: 'assets/thumbs/rivian-transformer.jpg',
+      thumbAlt: '3D gameplay screenshot of Rivian Transformer 2.5D Platformer',
+      cta: 'Play Rivian Transformer'
+    },
+    {
       id: 'robots-vs-aliens',
       title: 'Robots vs Aliens',
       description: 'Collect energy cells and deploy specialized robot defenders across lanes to stop incoming waves of alien invaders.',
