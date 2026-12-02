@@ -113,7 +113,9 @@
       { id: '08', number: 8, title: 'I Once Saw a Poop and Found a Guy Who Said: I Once Saw a Poop and Found a Guy Who Said: I Once Found a Poop and a Guy...', edition: 'Blank Edition!!!', duration: '0:58', path: 'volumes/08/', badgeColor: '#FDE047' },
       { id: '09', number: 9, title: 'Poop!!!', edition: 'Blank Edition!!!', duration: '0:58', path: 'volumes/09/', badgeColor: '#FB7185' },
       { id: '10', number: 10, title: "Let's Time Travel!!!", edition: 'Blank Edition!!!', duration: '0:59', path: 'volumes/10/', badgeColor: '#22D3EE' },
-      { id: '11', number: 11, title: 'Is He Dead in the Future??', edition: 'Blank Edition!!!', duration: '1:01', path: 'volumes/11/', badgeColor: '#818CF8' }
+      { id: '11', number: 11, title: 'Is He Dead in the Future??', edition: 'Blank Edition!!!', duration: '1:01', path: 'volumes/11/', badgeColor: '#818CF8' },
+      { id: '12', number: 12, title: "Let's Blast to the Past!!!", edition: 'Blank Edition!!!', duration: '1:00', path: 'volumes/12/', badgeColor: '#A3E635' },
+      { id: '13', number: 13, title: 'Will He Poop???!!!', edition: 'Blank Edition!!!', duration: '1:01', path: 'volumes/13/', badgeColor: '#F59E0B' }
     ]
   };
 
@@ -265,11 +267,12 @@
 
   function loadComics() {
     const isProdHost = window.location.hostname === 'superbear1859.github.io';
-    const volumesUrl = isProdHost
+    const baseUrl = isProdHost
       ? '/weird-guy-comics/volumes.json'
       : `${COMICS_BASE_URL}volumes.json`;
+    const volumesUrl = `${baseUrl}?t=${Date.now()}`;
 
-    fetch(volumesUrl, { cache: 'no-cache' })
+    fetch(volumesUrl, { cache: 'no-store' })
       .then(res => {
         if (!res.ok) throw new Error('volumes.json unavailable');
         return res.json();
@@ -281,4 +284,7 @@
   setupFilters();
   loadGames();
   loadComics();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) loadComics();
+  });
 })();
