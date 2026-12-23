@@ -11,6 +11,18 @@
   // Embedded fallback so the page still renders cleanly if opened offline or via file://
   const FALLBACK_GAMES = [
     {
+      id: 'chompers',
+      title: 'My Chompers Are Ready!',
+      description: 'Chomp chocolates through neon mazes as The Weird Guy, grab Big Chocolates for Water Power, splash chasing Lava Buckets, and defeat King Lava Bucket!',
+      url: 'https://superbear1859.github.io/chompers/',
+      genre: 'Arcade',
+      category: 'arcade',
+      tags: ['Arcade', 'Weird Guy', 'Touch & Keyboard'],
+      thumb: 'assets/thumbs/chompers.jpg',
+      thumbAlt: 'Gameplay screenshot of My Chompers Are Ready',
+      cta: 'Play Chompers'
+    },
+    {
       id: 'eight-one-nine-two',
       title: '8192 — Slide & Merge',
       description: 'Push past 2048 all the way to the 8192 tile across unlockable 4×4 to 10×10 grids, backed by Undo, Smash, and Swap power-ups.',
