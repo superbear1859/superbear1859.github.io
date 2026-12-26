@@ -105,6 +105,18 @@
       thumb: 'assets/thumbs/typing-minigames.jpg',
       thumbAlt: 'Screenshot of NEON GRID Cyberpunk Typing Arcade',
       cta: 'Play NEON GRID'
+    },
+    {
+      id: 'weird-guy-boxing',
+      title: 'Weird Guy Boxing',
+      description: 'Battle 9 hydraulic boxing bots across 3 arena circuits—exploit resistances, swap heads, and land Hydro-Super uppercuts to pop heads in 1P Arcade or 2P Versus!',
+      url: 'https://superbear1859.github.io/weird-guy-boxing/',
+      genre: 'Boxing',
+      category: 'arcade',
+      tags: ['1P & 2P Versus', '9 Hydraulic Bots', 'Touch & Keyboard'],
+      thumb: 'assets/thumbs/weird-guy-boxing.jpg',
+      thumbAlt: 'Gameplay screenshot of Weird Guy Boxing',
+      cta: 'Play Weird Guy Boxing'
     }
   ];
 
