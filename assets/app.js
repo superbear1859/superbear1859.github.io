@@ -109,11 +109,11 @@
     {
       id: 'weird-guy-boxing',
       title: 'Weird Guy Boxing',
-      description: 'Battle 9 hydraulic boxing bots across 3 arena circuits—exploit resistances, swap heads, and land Hydro-Super uppercuts to pop heads in 1P Arcade or 2P Versus!',
+      description: 'Battle 16 hydraulic boxing bots across 3 arena circuits—master 8 attacks, swap heads, and pop rival heads in 1P Arcade, 2P Local, or Online Multiplayer!',
       url: 'https://superbear1859.github.io/weird-guy-boxing/',
       genre: 'Boxing',
       category: 'arcade',
-      tags: ['1P & 2P Versus', '9 Hydraulic Bots', 'Touch & Keyboard'],
+      tags: ['Online Multiplayer', '16 Hydraulic Bots', 'Touch & Keyboard'],
       thumb: 'assets/thumbs/weird-guy-boxing.jpg',
       thumbAlt: 'Gameplay screenshot of Weird Guy Boxing',
       cta: 'Play Weird Guy Boxing'
