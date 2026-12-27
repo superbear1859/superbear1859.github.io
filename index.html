@@ -9,7 +9,7 @@
     content="Play original browser games and watch hand-drawn animated Weird Guy comics by superbear1859."
   />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="assets/styles.css?v=1" />
+  <link rel="stylesheet" href="assets/styles.css?v=2" />
 </head>
 <body>
   <div class="page-shell">
@@ -57,24 +57,42 @@
     </header>
 
     <main>
-      <!-- Games Showcase -->
-      <section class="arcade-section" id="games" aria-labelledby="gamesHeading">
-        <div class="section-bar">
-          <div>
-            <h2 class="section-heading" id="gamesHeading">Playable Games</h2>
-            <p class="section-sub">Instant browser play — no installs, no accounts.</p>
+      <div id="games">
+        <!-- Featured Games Spotlight -->
+        <section class="featured-section" id="featured" aria-labelledby="featuredHeading" hidden>
+          <div class="section-bar featured-bar">
+            <div>
+              <div class="featured-eyebrow">
+                <span class="featured-eyebrow-star" aria-hidden="true">&#9733;</span>
+                <span>Spotlight</span>
+              </div>
+              <h2 class="section-heading" id="featuredHeading">Featured Games</h2>
+              <p class="section-sub">Fan-favorite picks — jump straight into the action.</p>
+            </div>
           </div>
 
-          <div class="filter-bar" id="genreFilterBar" role="group" aria-label="Filter games by genre">
-            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-chip" data-filter="action" aria-pressed="false">Action</button>
-            <button type="button" class="filter-chip" data-filter="arcade" aria-pressed="false">Arcade</button>
-            <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">Puzzle</button>
-          </div>
-        </div>
+          <div class="featured-grid" id="featuredGrid" aria-live="polite"></div>
+        </section>
 
-        <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
-      </section>
+        <!-- Full Games Catalog -->
+        <section class="arcade-section" aria-labelledby="gamesHeading">
+          <div class="section-bar">
+            <div>
+              <h2 class="section-heading" id="gamesHeading">All Games</h2>
+              <p class="section-sub">Instant browser play — no installs, no accounts.</p>
+            </div>
+
+            <div class="filter-bar" id="genreFilterBar" role="group" aria-label="Filter games by genre">
+              <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-filter="action" aria-pressed="false">Action</button>
+              <button type="button" class="filter-chip" data-filter="arcade" aria-pressed="false">Arcade</button>
+              <button type="button" class="filter-chip" data-filter="puzzle" aria-pressed="false">Puzzle</button>
+            </div>
+          </div>
+
+          <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
+        </section>
+      </div>
 
       <!-- Warm-Paper Comics Spotlight: The Weird Guy -->
       <section class="comics-spotlight" id="comics" aria-labelledby="comicsHeading">
@@ -216,6 +234,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

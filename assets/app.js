@@ -92,7 +92,9 @@
       tags: ['Tower Defense', 'Robot Loadouts', 'Touch & Mouse'],
       thumb: 'assets/thumbs/robots-vs-aliens.jpg',
       thumbAlt: 'Gameplay screenshot of Robots vs Aliens',
-      cta: 'Play Robots vs Aliens'
+      cta: 'Play Robots vs Aliens',
+      featured: true,
+      featuredOrder: 2
     },
     {
       id: 'typing-minigames',
@@ -116,7 +118,9 @@
       tags: ['Online Multiplayer', '16 Hydraulic Bots', 'Touch & Keyboard'],
       thumb: 'assets/thumbs/weird-guy-boxing.jpg',
       thumbAlt: 'Gameplay screenshot of Weird Guy Boxing',
-      cta: 'Play Weird Guy Boxing'
+      cta: 'Play Weird Guy Boxing',
+      featured: true,
+      featuredOrder: 1
     }
   ];
 
@@ -155,6 +159,65 @@
       .replace(/'/g, '&#39;');
   }
 
+  function renderGameCard(game, options) {
+    const isSpotlight = Boolean(options && options.spotlight);
+    const tagsHtml = (game.tags || [])
+      .map(tag => `<span class="tag-pill">${esc(tag)}</span>`)
+      .join('');
+    const featuredBadgeHtml = game.featured
+      ? `<span class="card-featured-badge${isSpotlight ? '' : ' card-featured-badge--subtle'}"><span aria-hidden="true">&#9733;</span> Featured</span>`
+      : '';
+    const fetchPriorityAttr = isSpotlight ? ' fetchpriority="high"' : '';
+
+    return `
+      <article class="game-card${isSpotlight ? ' game-card--featured' : ''}" data-category="${esc(game.category)}">
+        <a class="card-media" href="${esc(game.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(game.title)} — ${esc(game.cta || 'Play Now')}">
+          <img
+            src="${esc(game.thumb)}"
+            alt="${esc(game.thumbAlt || game.title)}"
+            decoding="async"${fetchPriorityAttr}
+            width="1280"
+            height="720"
+          />
+          ${featuredBadgeHtml}
+          <span class="card-genre-badge">${esc(game.genre)}</span>
+        </a>
+        <div class="card-body">
+          <h3 class="card-title">${esc(game.title)}</h3>
+          <p class="card-desc">${esc(game.description)}</p>
+          <div class="card-tags">${tagsHtml}</div>
+          <a class="play-btn" href="${esc(game.url)}" target="_blank" rel="noopener noreferrer">
+            <span>${esc(game.cta || 'Play Now')}</span>
+            <span class="play-btn-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderFeaturedGames() {
+    const section = document.getElementById('featured');
+    const grid = document.getElementById('featuredGrid');
+    if (!section || !grid) return;
+
+    const featured = allGames
+      .filter(g => Boolean(g.featured))
+      .sort((a, b) => (a.featuredOrder ?? 999) - (b.featuredOrder ?? 999));
+
+    if (!featured.length) {
+      section.hidden = true;
+      grid.innerHTML = '';
+      return;
+    }
+
+    section.hidden = false;
+    grid.innerHTML = featured.map(game => renderGameCard(game, { spotlight: true })).join('');
+  }
+
   function renderGames(category) {
     const grid = document.getElementById('gamesGrid');
     if (!grid) return;
@@ -163,39 +226,7 @@
       ? allGames
       : allGames.filter(g => g.category === category);
 
-    grid.innerHTML = list.map(game => {
-      const tagsHtml = (game.tags || [])
-        .map(tag => `<span class="tag-pill">${esc(tag)}</span>`)
-        .join('');
-
-      return `
-        <article class="game-card" data-category="${esc(game.category)}">
-          <a class="card-media" href="${esc(game.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(game.title)} — ${esc(game.cta || 'Play Now')}">
-            <img
-              src="${esc(game.thumb)}"
-              alt="${esc(game.thumbAlt || game.title)}"
-              decoding="async"
-              width="1280"
-              height="720"
-            />
-            <span class="card-genre-badge">${esc(game.genre)}</span>
-          </a>
-          <div class="card-body">
-            <h3 class="card-title">${esc(game.title)}</h3>
-            <p class="card-desc">${esc(game.description)}</p>
-            <div class="card-tags">${tagsHtml}</div>
-            <a class="play-btn" href="${esc(game.url)}" target="_blank" rel="noopener noreferrer">
-              <span>${esc(game.cta || 'Play Now')}</span>
-              <span class="play-btn-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </a>
-          </div>
-        </article>
-      `;
-    }).join('');
+    grid.innerHTML = list.map(game => renderGameCard(game, { spotlight: false })).join('');
   }
 
   function setupFilters() {
@@ -279,12 +310,14 @@
         allGames = Array.isArray(data.games) && data.games.length ? data.games : FALLBACK_GAMES;
         const countEl = document.getElementById('gamesCount');
         if (countEl) countEl.textContent = String(allGames.length);
+        renderFeaturedGames();
         renderGames(activeCategory);
       })
       .catch(() => {
         allGames = FALLBACK_GAMES;
         const countEl = document.getElementById('gamesCount');
         if (countEl) countEl.textContent = String(allGames.length);
+        renderFeaturedGames();
         renderGames(activeCategory);
       });
   }

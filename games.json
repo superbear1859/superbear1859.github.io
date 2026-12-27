@@ -87,7 +87,9 @@
       "tags": ["Tower Defense", "Robot Loadouts", "Touch & Mouse"],
       "thumb": "assets/thumbs/robots-vs-aliens.jpg",
       "thumbAlt": "Gameplay screenshot of Robots vs Aliens showing robot defenders firing lasers at alien invaders",
-      "cta": "Play Robots vs Aliens"
+      "cta": "Play Robots vs Aliens",
+      "featured": true,
+      "featuredOrder": 2
     },
     {
       "id": "typing-minigames",
@@ -111,7 +113,9 @@
       "tags": ["Online Multiplayer", "16 Hydraulic Bots", "Touch & Keyboard"],
       "thumb": "assets/thumbs/weird-guy-boxing.jpg",
       "thumbAlt": "Gameplay screenshot of Weird Guy Boxing showing Weird Guy Mech in the Blue corner facing Kangaroo-Bot in the Orange corner inside the Garage Workbench ring",
-      "cta": "Play Weird Guy Boxing"
+      "cta": "Play Weird Guy Boxing",
+      "featured": true,
+      "featuredOrder": 1
     }
   ]
 }

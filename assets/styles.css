@@ -271,6 +271,43 @@ button:focus-visible {
   color: var(--accent-gold-ink);
 }
 
+/* ============================================================================
+ * Featured Games Spotlight
+ * ============================================================================ */
+.featured-section {
+  margin-block-end: 46px;
+}
+
+.featured-bar {
+  margin-block-end: 20px;
+}
+
+.featured-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 8px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+  background: rgba(245, 183, 59, 0.13);
+  border: 1px solid rgba(245, 183, 59, 0.34);
+}
+
+.featured-eyebrow-star {
+  line-height: 1;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
 .games-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -283,7 +320,7 @@ button:focus-visible {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow: clip;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-card);
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
 }
@@ -292,6 +329,24 @@ button:focus-visible {
   transform: translateY(-4px);
   border-color: var(--border-hover);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-card-hover);
+}
+
+.game-card--featured {
+  container: featured-card / inline-size;
+  background: linear-gradient(180deg, rgba(29, 37, 53, 0.96) 0%, rgba(20, 25, 35, 0.98) 100%);
+  border-color: rgba(245, 183, 59, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 204, 21, 0.14),
+    0 18px 44px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(245, 183, 59, 0.12);
+}
+
+.game-card--featured:hover {
+  border-color: rgba(250, 204, 21, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 204, 21, 0.2),
+    0 24px 54px rgba(0, 0, 0, 0.56),
+    0 0 28px rgba(245, 183, 59, 0.14);
 }
 
 .card-media {
@@ -322,6 +377,34 @@ button:focus-visible {
   height: 44%;
   background: linear-gradient(180deg, transparent 0%, rgba(12, 15, 22, 0.72) 100%);
   pointer-events: none;
+}
+
+.card-featured-badge {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--accent-gold);
+  color: var(--accent-gold-ink);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.card-featured-badge--subtle {
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
+  background: rgba(12, 15, 22, 0.86);
+  color: var(--accent-gold-bright);
+  border: 1px solid rgba(245, 183, 59, 0.42);
+  backdrop-filter: blur(6px);
 }
 
 .card-genre-badge {
@@ -368,6 +451,7 @@ button:focus-visible {
 .card-tags {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 6px;
   margin-bottom: 18px;
 }
@@ -380,6 +464,25 @@ button:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 3px 9px;
   border-radius: 6px;
+}
+
+@container featured-card (inline-size >= 440px) {
+  .card-body {
+    padding: 22px 24px 24px;
+  }
+
+  .card-title {
+    font-size: 1.32rem;
+  }
+
+  .card-desc {
+    font-size: 0.96rem;
+  }
+
+  .play-btn {
+    padding: 13px 18px;
+    font-size: 0.96rem;
+  }
 }
 
 .play-btn {
@@ -719,6 +822,17 @@ button:focus-visible {
 
   .issues-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .featured-section {
+    margin-block-end: 36px;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 
